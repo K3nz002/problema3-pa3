@@ -1,15 +1,40 @@
 class Grafo:
-    def __init__(self, pontos):
-        self.pontos = list(pontos)
-        self.arestas = [[] for _ in range(len(pontos))] # vertice: [[vizinho, min]]
+    def __init__(self, pontos=None):
+        self.pontos = []
+        self.ubs = []
+        self.arestas = [] # [[cod_vizinho, min, alagado], ...]
+
+        if pontos:
+            for cod in pontos:
+                self.add_ponto(cod)
+
+    def add_ponto(self, cod, ubs=False):
+        if cod in self.pontos:
+            return False
+
+        self.pontos.append(cod)
+        self.ubs.append(ubs)
+        self.arestas.append([])
+        return True
+
+    def existe_ponto(self, cod):
+        return cod in self.pontos
+
+    def existe_aresta(self, a, b):
+        i = self.pontos.index(a)
+        j = self.pontos.index(b)
+        for vizinho, _, _ in self.arestas[i]:
+            if vizinho == j:
+                return True
+        return False
 
     def add_aresta(self, inicio, seguinte, min, bidirecional=True):
         i = self.pontos.index(inicio)
-        j = self.potos.index(seguinte)
-        self.arestas[i].append([j, min])
+        j = self.pontos.index(seguinte)
+        self.arestas[i].append([j, min, False])
         if bidirecional:
-            self.arestas[j].append([i, min])
+            self.arestas[j].append([i, min, False])
 
     def exibir(self):
-        for i in range(self.num_vertices):
-            print(f"pontos: {i}: {self.arestas[i]}")
+        for i in range(len(self.pontos)):
+            print(f"ponto {self.pontos[i]} (UBS={self.ubs[i]}): {self.arestas[i]}")
