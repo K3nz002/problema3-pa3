@@ -1,5 +1,39 @@
-import heapq
 from grafo import *
+
+
+def heap_push(fila, item):
+    fila.append(item)
+    i = len(fila) - 1
+    while i > 0:
+        pai = (i - 1) // 2
+        if fila[i][0] < fila[pai][0]:
+            fila[i], fila[pai] = fila[pai], fila[i]
+            i = pai
+        else:
+            break
+
+
+def heap_pop(fila):
+    if len(fila) == 1:
+        return fila.pop()
+    topo = fila[0]
+    fila[0] = fila.pop()
+    n = len(fila)
+    i = 0
+    while True:
+        menor = i
+        esq = 2 * i + 1
+        dir = 2 * i + 2
+        if esq < n and fila[esq][0] < fila[menor][0]:
+            menor = esq
+        if dir < n and fila[dir][0] < fila[menor][0]:
+            menor = dir
+        if menor != i:
+            fila[i], fila[menor] = fila[menor], fila[i]
+            i = menor
+        else:
+            break
+    return topo
 
 
 def tempo(grafo, a, b):
@@ -17,7 +51,7 @@ def tempo(grafo, a, b):
     fila = [(0, origem)]
 
     while fila:
-        custo, u = heapq.heappop(fila)
+        custo, u = heap_pop(fila)
 
         if custo > dist[u]:
             continue
@@ -31,6 +65,6 @@ def tempo(grafo, a, b):
             nova = custo + minutos
             if nova < dist[v]:
                 dist[v] = nova
-                heapq.heappush(fila, (nova, v))
+                heap_push(fila, (nova, v))
 
-    return "SEMROTA"
+    return "SEMCAMINHO"
