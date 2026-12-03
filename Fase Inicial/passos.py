@@ -1,3 +1,5 @@
+from grafo import *
+
 def passos(grafo, a, b):
     if not grafo.existe_ponto(a) or not grafo.existe_ponto(b):
         return "NAOEXISTE"
