@@ -1,4 +1,3 @@
-from unicodedata import bidirectional
 from grafo import *
 
 def trecho(grafo, pont_a, pont_b, min):
