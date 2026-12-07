@@ -11,7 +11,9 @@ import sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MATERIAL = os.path.join(RAIZ, "material_alunos_P3", "material_alunos_P3_v3")
-VERSOES = {"alternativa": 1, "final": 2}  # linha do executar.txt (0 = compilacao)
+VERSOES = {"inicial": 1, "final": 2}  # linha do executar.txt (0 = compilacao)
+# no medicoes.csv o enunciado exige os nomes "alternativa" e "final"
+NOME_NO_CSV = {"inicial": "alternativa", "final": "final"}
 PADRAO_TEMPO = re.compile(r"^TEMPO_MS (\d+\.\d{3})$")
 
 

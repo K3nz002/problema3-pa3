@@ -4,7 +4,7 @@ Uso (a partir da raiz do repositorio):
     python testes/testar.py                    pequeno.txt, variantes Windows e casos de borda
     python testes/testar.py --cargas           tambem as 4 cargas (conferidas pela referencia)
     python testes/testar.py --cargas 1000 5000 so as cargas escolhidas
-    python testes/testar.py --versao final     so uma versao (alternativa ou final)
+    python testes/testar.py --versao final     so uma versao (inicial ou final)
     python testes/testar.py arq1.txt arq2.txt  arquivos especificos (ex.: o da apresentacao)
     python testes/testar.py --limite 60        limite de tempo por execucao, em segundos
 
