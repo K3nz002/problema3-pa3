@@ -1,0 +1,3 @@
+-
+python "Fase Inicial/main.py" {arquivo}
+python "Fase Final/main.py" {arquivo}
