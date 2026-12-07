@@ -8,6 +8,6 @@ def trecho(grafo, pont_a, pont_b, min):
     if grafo.existe_aresta(pont_a, pont_b):
         return "DUPLICADO"
     
-    grafo.add_aresta(pont_a, pont_b, min, bidirectional=True)
+    grafo.add_aresta(pont_a, pont_b, min, bidirecional=True)
     return "OK"
     
