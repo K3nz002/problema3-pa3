@@ -44,7 +44,6 @@ class _TabelaHash:
                 return indice
         return None
 
-
 class Grafo:
     def __init__(self, pontos=None):
         self.pontos = []
@@ -68,7 +67,7 @@ class Grafo:
         return True
 
     def existe_ponto(self, cod):
-       self.indice_pontos.obter(cod) is not None
+        return self.indice_pontos.obter(cod) is not None
 
     def existe_aresta(self, a, b):
         i = self.indice_pontos.obter(a)
