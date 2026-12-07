@@ -42,7 +42,19 @@ def main():
     pasta = os.path.join(MATERIAL, "cargas")
     cargas = sorted(f for f in os.listdir(pasta) if f.endswith(".txt"))
 
+    # medir uma versao so nao apaga as linhas ja medidas da outra versao
+    anteriores = []
+    if os.path.exists(args.saida):
+        with open(args.saida, encoding="utf-8") as arq:
+            for linha in arq.read().splitlines()[1:]:
+                campos = linha.split(";")
+                if len(campos) == 5 and campos[1] not in versoes:
+                    anteriores.append(linha)
+        if anteriores:
+            print(f"mantendo {len(anteriores)} linhas ja medidas de outra versao")
+
     linhas = ["arquivo;versao;execucao;tempo_ms;memoria_mb"]
+    novas = []
     for arquivo in cargas:
         for versao in versoes:
             estourou = False
@@ -62,8 +74,14 @@ def main():
                         tempo = f"{r['tempo_ms']:.3f}"
                         memoria = f"{r['memoria_mb']:.1f}" if r["memoria_mb"] is not None else "ERRO"
                 linha = f"{arquivo};{versao};{execucao};{tempo};{memoria}"
-                linhas.append(linha)
+                novas.append(linha)
                 print(linha, flush=True)
+
+    # ordena por arquivo e versao (alternativa antes de final), mantendo a ordem das execucoes
+    ordem_versao = {v: i for i, v in enumerate(VERSOES)}
+    todas = anteriores + novas
+    todas.sort(key=lambda l: (l.split(";")[0], ordem_versao.get(l.split(";")[1], 9), int(l.split(";")[2])))
+    linhas += todas
 
     with open(args.saida, "w", encoding="utf-8", newline="\n") as arq:
         arq.write("\n".join(linhas) + "\n")
