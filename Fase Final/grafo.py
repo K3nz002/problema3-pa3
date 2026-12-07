@@ -1,36 +1,94 @@
+class _TabelaHash:
+    def __init__(self, capacidade_inicial=16):
+        self.capacidade = capacidade_inicial
+        self.tamanho = 0
+        self.tabelas = [[] for _ in range(capacidade_inicial)] # [chave, indice]
+
+    def _hash(self, chave):
+        texto = str(chave)
+        h = 0
+        base = 131
+        for ch in texto:
+            h = (h * base + ord(ch)) % self.capacidade
+        return h
+
+    def _redimencionar(self):
+        tabelas_antigas = self.tabelas
+        self.capacidade *= 2
+        self.tamanho = 0
+        self.tabelas = [[] for _ in range(self.capacidade)]
+
+        for tabela in tabelas_antigas:
+            for chave, indice in tabela:
+                self.inserir(chave, indice)
+        
+    def inserir(self, chave, indice):
+        if(self.tamanho + 1) / self.capacidade > 0.7:
+            self._redimencionar()
+        
+        pos = self._hash(chave)
+        tabela = self.tabelas[pos]
+
+        for par in tabela:
+            if par[0] == chave:
+                par[1] = indice
+                return
+        
+        tabela.append([chave, indice])
+        self.tamanho += 1
+
+    def obter(self, chave):
+        pos = self._hash(chave)
+        for k, indice in self.tabelas[pos]:
+            if k == chave:
+                return indice
+        return None
+
+
 class Grafo:
     def __init__(self, pontos=None):
         self.pontos = []
         self.ubs = []
         self.arestas = [] # [[cod_vizinho, min, alagado], ...]
+        self.indice_pontos = _TabelaHash()     
 
         if pontos:
             for cod in pontos:
                 self.add_ponto(cod)
 
     def add_ponto(self, cod, ubs=False):
-        if cod in self.pontos:
+        if self.indice_pontos.obter(cod) is not None:
             return False
 
+        novo_indice = len(self.pontos)
         self.pontos.append(cod)
         self.ubs.append(ubs)
         self.arestas.append([])
+        self.indice_pontos.inserir(cod, novo_indice)
         return True
 
     def existe_ponto(self, cod):
-        return cod in self.pontos
+       self.indice_pontos.obter(cod) is not None
 
     def existe_aresta(self, a, b):
-        i = self.pontos.index(a)
-        j = self.pontos.index(b)
+        i = self.indice_pontos.obter(a)
+        j = self.indice_pontos.obter(b)
+
+        if i is None or j is None:
+            return False
+
         for vizinho, _, _ in self.arestas[i]:
             if vizinho == j:
                 return True
         return False
 
     def add_aresta(self, inicio, seguinte, min, bidirecional=True):
-        i = self.pontos.index(inicio)
-        j = self.pontos.index(seguinte)
+        i = self.indice_pontos.obter(inicio)
+        j = self.indice_pontos.obter(seguinte)
+
+        if i is None or j is None:
+            return False
+
         self.arestas[i].append([j, min, False])
         if bidirecional:
             self.arestas[j].append([i, min, False])
