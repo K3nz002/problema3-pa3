@@ -95,3 +95,70 @@ class Grafo:
     def exibir(self):
         for i in range(len(self.pontos)):
             print(f"ponto {self.pontos[i]} (UBS={self.ubs[i]}): {self.arestas[i]}")
+
+class Dijkstra:
+    def __init__(self, grafo):
+        self.grafo = grafo
+
+    def calcular(self, origem, destino=None, ignorar_alagados=False):
+        idx_origem = self.grafo.indice_pontos.obter(origem)
+        if idx_origem is None:
+            return (float('inf'), []) if destino is not None else ([], [])
+
+        idx_destino = None
+        if destino is not None:
+            idx_destino = self.grafo.indice_pontos.obter(destino)
+            if idx_destino is None:
+                return (float('inf'), [])
+
+        n = len(self.grafo.pontos)
+        distancias = [float('inf')] * n
+        anteriores = [None] * n
+        visitados = [False] * n
+
+        distancias[idx_origem] = 0
+        heap = _MinHeap()
+        heap.inserir(0, idx_origem)
+
+        while not heap.esta_vazio():
+            dist_atual, u = heap.remover_min()
+
+            if visitados[u]:
+                continue
+            visitados[u] = True
+
+            if idx_destino is not None and u == idx_destino:
+                break
+
+            for vizinho, peso, alagado in self.grafo.arestas[u]:
+                if ignorar_alagados and alagado:
+                    continue
+                if visitados[vizinho]:
+                    continue
+
+                nova_dist = dist_atual + peso
+                if nova_dist < distancias[vizinho]:
+                    distancias[vizinho] = nova_dist
+                    anteriores[vizinho] = u
+                    heap.inserir(nova_dist, vizinho)
+
+        if destino is not None:
+            caminho = self._reconstruir_caminho(anteriores, idx_origem, idx_destino)
+            return distancias[idx_destino], caminho
+
+        return distancias, anteriores
+
+    def _reconstruir_caminho(self, anteriores, idx_origem, idx_destino):
+        if anteriores[idx_destino] is None and idx_origem != idx_destino:
+            return []
+
+        caminho = []
+        atual = idx_destino
+        while atual is not None:
+            caminho.append(self.grafo.pontos[atual])
+            if atual == idx_origem:
+                break
+            atual = anteriores[atual]
+
+        caminho.reverse()
+        return caminho
