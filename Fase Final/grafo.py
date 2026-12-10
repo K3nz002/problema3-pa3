@@ -96,6 +96,54 @@ class Grafo:
         for i in range(len(self.pontos)):
             print(f"ponto {self.pontos[i]} (UBS={self.ubs[i]}): {self.arestas[i]}")
 
+class _MinHeap:
+    def __init__(self):
+        self.dados = []
+
+    def esta_vazio(self):
+        return len(self.dados) == 0
+
+    def inserir(self, distancia, indice):
+        self.dados.append([distancia, indice])
+        self._subir(len(self.dados) - 1)
+
+    def remover_min(self):
+        if len(self.dados) == 0:
+            return None
+        minimo = self.dados[0]
+        ultimo = self.dados.pop()
+        if len(self.dados) > 0:
+            self.dados[0] = ultimo
+            self._descer(0)
+        return minimo
+
+    def _subir(self, idx):
+        while idx > 0:
+            pai = (idx - 1) // 2
+            if self.dados[idx][0] < self.dados[pai][0]:
+                self.dados[idx], self.dados[pai] = self.dados[pai], self.dados[idx]
+                idx = pai
+            else:
+                break
+
+    def _descer(self, idx):
+        n = len(self.dados)
+        while True:
+            menor = idx
+            esq = 2 * idx + 1
+            dir = 2 * idx + 2
+
+            if esq < n and self.dados[esq][0] < self.dados[menor][0]:
+                menor = esq
+            if dir < n and self.dados[dir][0] < self.dados[menor][0]:
+                menor = dir
+
+            if menor != idx:
+                self.dados[idx], self.dados[menor] = self.dados[menor], self.dados[idx]
+                idx = menor
+            else:
+                break
+
 class Dijkstra:
     def __init__(self, grafo):
         self.grafo = grafo
