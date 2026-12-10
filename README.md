@@ -15,8 +15,8 @@ O arquivo [`executar.txt`](executar.txt) segue o padrão pedido pela professora,
 
 ```
 -
-python "Fase Inicial/main.py" {arquivo}
-python "Fase Final/main.py" {arquivo}
+python "alternativa/main.py" {arquivo}
+python "final/main.py" {arquivo}
 ```
 
 | Linha | Conteúdo |
@@ -28,7 +28,7 @@ python "Fase Final/main.py" {arquivo}
 Exemplo, com o arquivo do croqui:
 
 ```
-python "Fase Final/main.py" material_alunos_P3/material_alunos_P3_v3/pequeno.txt
+python "final/main.py" material_alunos_P3/material_alunos_P3_v3/pequeno.txt
 ```
 
 O programa lê o arquivo de operações inteiro antes de executar. Depois escreve as respostas na saída padrão, uma por operação, e `TEMPO_MS valor` na saída de erro, com o tempo gasto só com as operações, em milissegundos e com três casas decimais.
@@ -39,8 +39,8 @@ O programa lê o arquivo de operações inteiro antes de executar. Depois escrev
 
 | Versão | Pasta | O que muda |
 |---|---|---|
-| Inicial (alternativa) | `Fase Inicial/` | Pontos buscados por varredura da lista (O(V)); UBSPROX com Dijkstra sem heap (O(V²)) |
-| Final | `Fase Final/` | Pontos buscados por tabela hash própria (O(1) em média); melhorias de desempenho |
+| Inicial (alternativa) | `alternativa/` | Pontos buscados por varredura da lista (O(V)); UBSPROX com Dijkstra sem heap (O(V²)) |
+| Final | `final/` | Pontos buscados por tabela hash própria (O(1) em média); melhorias de desempenho |
 
 As duas versões respondem às mesmas operações com as mesmas respostas. Só muda o custo.
 
@@ -77,7 +77,7 @@ Outras formas de rodar:
 | `python testes/testar.py --versao final` | Só uma versão (`inicial` ou `final`) |
 | `python testes/testar.py arquivo.txt` | Um arquivo qualquer, como o da apresentação |
 
-A implementação de referência usa estruturas prontas do Python (dict, heapq, sorted). Ela é **código de teste**, fora do núcleo, como o enunciado permite. O núcleo (`Fase Inicial/` e `Fase Final/`) não usa nenhuma.
+A implementação de referência usa estruturas prontas do Python (dict, heapq, sorted). Ela é **código de teste**, fora do núcleo, como o enunciado permite. O núcleo (`alternativa/` e `final/`) não usa nenhuma.
 
 ## Medições
 
