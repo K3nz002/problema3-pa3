@@ -1,0 +1,3 @@
+-
+python "alternativa/main.py" {arquivo}
+python "final/main.py" {arquivo}

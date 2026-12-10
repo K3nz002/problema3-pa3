@@ -1,0 +1,91 @@
+# Casos de borda do contrato do Problema 3 (Grupo 7)
+# Cobre o que o pequeno.txt nao cobre. Respostas em casos_borda_esperado.txt.
+
+# ---- consultas com o mapa vazio ----
+ISOLADOS
+UBSPROX X
+PASSOS X X
+
+# ---- pontos (com espacos e tabs extras no meio e no fim) ----
+PONTO   A   
+PONTO	B
+PONTO C
+PONTO D
+PONTO E
+# codigo minusculo e outro ponto, e vem depois das maiusculas na ordem
+PONTO a
+PONTO UB2 UBS
+PONTO UB1 UBS
+PONTO UBX UBS
+# duplicado: A continua sendo ponto comum, nao vira UBS
+PONTO A UBS
+
+   # comentario com espacos antes
+#comentario colado no #
+	
+# ---- sem nenhum trecho ----
+ISOLADOS
+UBSPROX UBX
+UBSPROX A
+PASSOS A A
+TEMPO A A
+ROTA A A
+PASSOS A B
+TEMPO A B
+ROTA A B
+
+# ---- ordem de verificacao do TRECHO: NAOEXISTE, INVALIDO, DUPLICADO ----
+TRECHO A Z 0
+TRECHO Z Z -1
+TRECHO A A 5
+TRECHO A B 0
+TRECHO A B -3
+TRECHO A E 3.5
+TRECHO A B 2
+TRECHO B A 9
+TRECHO A B 0
+
+# ---- menos trechos nao e menos tempo ----
+TRECHO B C 2
+TRECHO A C 10
+PASSOS A C
+TEMPO A C
+ROTA A C
+
+# ---- empate de UBS: vence o menor codigo ----
+TRECHO C D 1
+TRECHO D UB2 3
+TRECHO D UB1 3
+UBSPROX D
+UBSPROX A
+
+# ---- ALAGA e LIBERA ----
+ALAGA A Z
+ALAGA A D
+ALAGA A A
+LIBERA A B
+ALAGA B A
+ALAGA A B
+TEMPO A C
+PASSOS A C
+ROTA A C
+ALAGA A C
+TEMPO A C
+UBSPROX A
+ISOLADOS
+LIBERA A B
+ISOLADOS
+UBSPROX a
+
+# ---- trecho alagado continua no mapa ----
+ALAGA C D
+TRECHO C D 4
+UBSPROX A
+ISOLADOS
+LIBERA D C
+UBSPROX A
+
+# ---- linhas malformadas (convencao do grupo: responde ERRO e segue) ----
+PASSOS A
+FOO
+TEMPO A C
