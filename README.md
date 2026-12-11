@@ -112,3 +112,4 @@ O método é o mesmo para as duas versões.
 - Uso do Gemini para saber como implementar grafo em python
 - Uso do Gemini para implementar tabela hash
 - Uso do Gemini para implementar o algoritmo de Dijkstra
+- Uso do Gemini para implementar a main e as de teste
